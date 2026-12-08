@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>StarZone — информация</title>
+<meta name="claude:search" content="Информационный сайт-визитка Telegram-бота StarZone для покупки Telegram Stars. Тёмный фиолетово-золотой стиль «жидкое стекло», слева заголовок, справа повёрнутый телефон с чатом бота. Вкладки: главная, товары, мои соцсети, мои роботы.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0a1c;--bg2:#1a1030;--violet:#8b5cf6;--violet2:#5b21b6;--gold:#e6c36a;--gold2:#b8902f;--text:#f3eefc;--muted:#b4a9cf;--glass:rgba(255,255,255,.07);--line:rgba(230,195,106,.22);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;color:var(--text);background:var(--bg);font:400 16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 500px at 15% 10%,rgba(139,92,246,.45),transparent 70%),radial-gradient(500px 500px at 90% 30%,rgba(230,195,106,.22),transparent 70%),radial-gradient(700px 600px at 50% 110%,rgba(91,33,182,.5),transparent 70%),linear-gradient(160deg,var(--bg2),var(--bg))}
+h1,h2,h3{font-family:Unbounded,Manrope,system-ui,sans-serif;margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:20px 18px 60px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 20px 50px rgba(0,0,0,.35)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:20}
+.logo{font:800 17px Unbounded,sans-serif;color:var(--gold);white-space:nowrap}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:none;border:0;color:var(--muted);font:600 13px Manrope,sans-serif;padding:9px 14px;border-radius:14px;cursor:pointer;white-space:nowrap;letter-spacing:.04em;text-transform:uppercase}
+.tabs button.on{color:#1a1030;background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.tabs button:not(.on):hover{color:var(--text);background:var(--glass)}
+.pane{display:block;padding-top:90px}#home{padding-top:0}.title{text-align:center;position:relative;margin-top:0!important}.title::before{content:attr(data-g);position:absolute;left:50%;top:-44px;transform:translateX(-50%);font:800 clamp(44px,11vw,104px) Unbounded,sans-serif;color:rgba(230,195,106,.09);white-space:nowrap;z-index:-1;pointer-events:none}.sub{text-align:center}.card .n{font:800 34px Unbounded,sans-serif;color:var(--gold);margin-bottom:8px}.big{display:flex;gap:16px;align-items:center}.big .ic{font-size:42px;margin:0}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;margin-top:22px;padding:40px 36px;min-height:560px;overflow:hidden}
+.tag{display:inline-block;color:var(--gold);font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,7vw,84px);font-weight:800;line-height:1;background:linear-gradient(135deg,#fff 20%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:460px;margin:18px 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;text-decoration:none;font:600 14px Manrope,sans-serif;padding:14px 26px;border-radius:16px;cursor:pointer;border:1px solid var(--line);color:var(--text);background:var(--glass);transition:.25s}
+.btn.main{border:0;color:#1a1030;background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 10px 30px rgba(230,195,106,.3)}
+.btn:hover{transform:translateY(-2px)}
+.facts{display:grid;grid-template-columns:repeat(3,auto);gap:22px;margin-top:34px;justify-content:start}
+.facts b{display:block;font:500 11px Unbounded,sans-serif;color:var(--gold);letter-spacing:.12em;text-transform:uppercase}
+.facts span{font-size:14px;color:var(--text)}
+.stage{display:flex;justify-content:center;align-items:center;perspective:1200px;min-height:470px}
+.phone{--w:230px;width:var(--w);aspect-ratio:9/19;position:relative;border-radius:38px;padding:8px;background:linear-gradient(145deg,#8a8794,#2b2833 30%,#55525e 60%,#1c1a22);box-shadow:0 0 0 1px #0008,0 40px 70px rgba(0,0,0,.65),0 0 80px rgba(139,92,246,.35);transform:rotateY(-24deg) rotateX(8deg) rotateZ(6deg);transition:transform .6s cubic-bezier(.2,.8,.2,1);cursor:pointer;transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+.phone:hover,.phone.zoom{transform:rotateY(-6deg) rotateX(2deg) rotateZ(1deg) scale(1.35);z-index:5}
+.phone i{position:absolute;width:3px;background:#4a4753;border-radius:2px}
+.phone i:nth-child(1){left:-3px;top:18%;height:7%}.phone i:nth-child(2){left:-3px;top:28%;height:11%}.phone i:nth-child(3){right:-3px;top:25%;height:15%}
+.screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#0e1621;font-size:9px;line-height:1.35;color:#fff;border:2px solid #000}
+.screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16),transparent 35%);pointer-events:none}
+.isl{position:absolute;top:7px;left:50%;width:30%;height:9px;transform:translateX(-50%);background:#000;border-radius:9px;z-index:3}
+.sb{display:flex;justify-content:space-between;padding:8px 16px 3px;font-weight:600;font-size:8px}
+.hd{display:flex;align-items:center;gap:6px;padding:5px 8px;background:#17212b;border-bottom:1px solid #0006}
+.av{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#4aa3ff,#1c3a8a);display:grid;place-items:center;font-size:10px}
+.hd b{display:block;font-size:10px}.hd small{color:#6d7f8f;font-size:7.5px}
+.chat{padding:8px 7px;display:flex;flex-direction:column;gap:6px;background:radial-gradient(circle at 30% 20%,#1b2a3a,#0e1621)}
+.m{background:#182533;border-radius:9px 9px 9px 2px;padding:4px;max-width:92%}
+.ban{border-radius:6px;height:58px;display:grid;place-items:center;text-align:center;font:800 8px/1.1 Unbounded,sans-serif;background:radial-gradient(circle at 80% 50%,#2a7cff,transparent 45%),linear-gradient(120deg,#0a0f2e,#2a1a6a)}
+.ban em{font-style:normal;color:#ffc94d}
+.m p{margin:4px 3px 2px}
+.date{align-self:center;background:#0006;border-radius:8px;padding:1px 7px;font-size:7.5px}
+.me{align-self:flex-end;background:#2b5278;border-radius:9px 9px 2px 9px;padding:3px 7px}
+.kb{display:flex;flex-direction:column;gap:3px;max-width:92%}
+.kb div{background:#2b6cb0;border-radius:5px;text-align:center;padding:5px;font-weight:600;font-size:8.5px}
+.kb div:last-child{background:#2a3744}
+.inp{position:absolute;bottom:7px;left:7px;right:7px;background:#17212b;border-radius:12px;padding:6px 10px;color:#6d7f8f;font-size:8.5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.card{padding:26px;transition:.3s}
+.card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.card .ic{font-size:30px;margin-bottom:12px}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.card a{color:var(--gold);text-decoration:none;font-weight:600;display:inline-block;margin-top:14px}
+.title{margin:34px 0 4px;font-size:clamp(24px,4vw,36px)}
+.sub{color:var(--muted);margin:0}
+footer{text-align:center;color:var(--muted);font-size:13px;margin-top:40px}
+@media(max-width:860px){
+.hero{grid-template-columns:1fr;padding:28px 20px;text-align:center;min-height:0}
+.hero p{margin-left:auto;margin-right:auto}.btns,.facts{justify-content:center}
+.facts{grid-template-columns:1fr 1fr 1fr;gap:12px}
+.stage{min-height:400px;order:-1}
+.phone{--w:200px}.phone:hover,.phone.zoom{transform:rotateY(-4deg) rotateZ(1deg) scale(1.25)}
+}
+@media(max-width:480px){.wrap{padding:12px 12px 50px}.logo{display:none}.tabs button{padding:9px 11px;font-size:12px}.btn{padding:13px 20px;width:100%;text-align:center}.facts span{font-size:12px}.phone{--w:180px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="glass">
+ <div class="logo">★ StarZone</div>
+ <div class="tabs" role="tablist">
+  <button class="on" data-t="home">Главная</button>
+  <button data-t="goods">Товары</button>
+  <button data-t="soc">Мои соцсети</button>
+  <button data-t="bots">Мои роботы</button>
+ </div>
+</nav>
+
+<section class="pane" id="home">
+ <div class="glass hero">
+  <div>
+   <span class="tag">Telegram-бот</span>
+   <h1>StarZone</h1>
+   <p>Покупай Telegram Stars по самым низким ценам прямо в боте: каталог, личный профиль и связь с админом в одном чате.</p>
+   <div class="btns"><a class="btn main" href="https://t.me/starzone2bot" target="_blank" rel="noopener">Открыть бота</a><button class="btn" data-go="goods">Подробнее</button></div>
+   <div class="facts">
+    <div><b>Товар</b><span>Telegram Stars</span></div>
+    <div><b>Цены</b><span>Самые низкие</span></div>
+    <div><b>Заказ</b><span>В боте</span></div>
+   </div>
+  </div>
+  <div class="stage">
+   <div class="phone" id="ph" title="Нажми или наведи">
+    <i></i><i></i><i></i>
+    <div class="screen">
+     <div class="isl"></div>
+     <div class="sb"><span>16:36</span><span>55%</span></div>
+     <div class="hd"><span>←</span><div class="av">★</div><div><b>StarZone</b><small>бот</small></div></div>
+     <div class="chat">
+      <div class="m"><div class="ban"><div>ЛУЧШИЕ ЦЕНЫ<br>НА <em>ТЕЛЕГРАМ<br>ЗВЁЗДЫ</em></div></div>
+       <p>Что умеет этот бот?<br><br>Привет!<br>Здесь ты можешь купить 👇<br><br>Телеграм звёзды ⭐<br><br>По самым низким ценам</p></div>
+      <div class="date">8 декабря</div>
+      <div class="me">/start</div>
+      <div class="kb"><div>Каталог</div><div>Мой профиль</div><div>Связаться с админом</div></div>
+     </div>
+     <div class="inp">Сообщение</div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pane" id="goods">
+ <h2 class="title" data-g="ТОВАРЫ">Что ты хочешь купить?</h2><p class="sub">Всё, что можно получить в боте.</p>
+ <div class="grid">
+  <div class="glass card"><div class="ic">⭐</div><h3>Telegram Stars</h3><p>Звёзды для подарков, подписок и платного контента. Цены ниже, чем в приложении.</p><a href="https://t.me/starzone2bot" target="_blank" rel="noopener">Купить в боте →</a></div>
+ </div>
+</section>
+
+<section class="pane" id="why">
+ <h2 class="title" data-g="ПЛЮСЫ">Мы даём больше, чем звёзды</h2><p class="sub">Почему выбирают StarZone.</p>
+ <div class="grid">
+  <div class="glass card big"><div class="ic">💎</div><div><h3>Низкие цены</h3><p>Самые выгодные цены на Telegram Stars.</p></div></div>
+  <div class="glass card big"><div class="ic">⚡</div><div><h3>Быстрая выдача</h3><p>Звёзды приходят сразу после оплаты.</p></div></div>
+  <div class="glass card big"><div class="ic">🛡️</div><div><h3>Безопасно</h3><p>Покупка проходит прямо в Telegram.</p></div></div>
+  <div class="glass card big"><div class="ic">💬</div><div><h3>Поддержка</h3><p>Кнопка «Связаться с админом» всегда под рукой.</p></div></div>
+ </div>
+</section>
+
+<section class="pane" id="how">
+ <h2 class="title" data-g="КАК">Как купить за 3 шага</h2><p class="sub">Это занимает пару минут.</p>
+ <div class="grid">
+  <div class="glass card"><div class="n">01</div><h3>Запусти бота</h3><p>Открой StarZone и нажми /start.</p></div>
+  <div class="glass card"><div class="n">02</div><h3>Выбери в каталоге</h3><p>Нажми «Каталог» и выбери нужное количество звёзд.</p></div>
+  <div class="glass card"><div class="n">03</div><h3>Оплати и получи</h3><p>После оплаты звёзды зачисляются на твой аккаунт.</p></div>
+ </div>
+</section>
+
+<section class="pane" id="soc">
+ <h2 class="title" data-g="СОЦСЕТИ">Мои соцсети</h2><p class="sub">Подписывайся, чтобы не пропустить новости.</p>
+ <div class="grid">
+  <div class="glass card"><div class="ic">✈️</div><h3>Telegram</h3><p>Новости, акции и обновления.</p><a href="https://t.me/starzone2bot" target="_blank" rel="noopener">Перейти →</a></div>
+  <div class="glass card"><div class="ic">▶️</div><h3>YouTube</h3><p>Видео и обзоры.</p><a href="https://youtube.com/@faresanimations-v1r?si=VkkzGzfrfYPc4jEi" target="_blank" rel="noopener">Перейти →</a></div>
+ </div>
+</section>
+
+<section class="pane" id="bots">
+ <h2 class="title" data-g="РОБОТЫ">Мои роботы</h2><p class="sub">Боты, которыми можно пользоваться.</p>
+ <div class="grid">
+  <div class="glass card"><div class="ic">🤖</div><h3>StarZone</h3><p>Покупка Telegram Stars: каталог, профиль, поддержка.</p><a href="https://t.me/starzone2bot" target="_blank" rel="noopener">Открыть →</a></div>
+  <div class="glass card"><div class="ic">🛠️</div><h3>Скоро</h3><p>Новый бот в разработке.</p></div>
+ </div>
+</section>
+
+<footer>© StarZone</footer>
+</div>
+<script>
+var panes=document.querySelectorAll('.pane'),btns=document.querySelectorAll('.tabs button');
+function show(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+var map={why:'goods',how:'goods'},tick=false;
+function mark(){tick=false;var cur=panes[0].id,h=window.innerHeight;panes.forEach(function(p){if(p.getBoundingClientRect().top<=h*0.4)cur=p.id});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=panes[panes.length-1].id;cur=map[cur]||cur;btns.forEach(function(b){var on=b.dataset.t===cur;b.classList.toggle('on',on);if(on&&b.scrollIntoView&&b.offsetParent)b.parentNode.scrollTo({left:b.offsetLeft-12,behavior:'smooth'})})}
+window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(mark)}},{passive:true});window.addEventListener('resize',mark);mark();
+btns.forEach(function(b){b.onclick=function(){show(b.dataset.t)}});
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+var ph=document.getElementById('ph');ph.onclick=function(){ph.classList.toggle('zoom')};
+</script>
+</body>
+</html>
